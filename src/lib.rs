@@ -12,17 +12,24 @@
 //! [`bridge::BridgeRenderer`] spawns the child, renders notes to WAV files and
 //! survives plugin crashes: a crash surfaces as
 //! [`bridge::BridgeError::ProcessCrashed`], after which
-//! [`respawn`](bridge::BridgeRenderer::respawn) starts a fresh child. Use
+//! [`respawn`](bridge::BridgeRenderer::respawn) starts a fresh child with the
+//! same settings (reapply preset state afterwards; it is not preserved). Use
 //! [`shutdown`](bridge::BridgeRenderer::shutdown) to learn whether the plugin
-//! closed cleanly. For trusted, in-process rendering, implement
-//! [`render::AudioProcessor`] instead; native faults there end the process.
+//! closed cleanly. For trusted, in-process rendering, use
+//! [`vst_adapter::VstProcessor`] with [`render::render_note`], or implement
+//! [`render::AudioProcessor`]; native faults there end the process.
+//!
+//! macOS and Linux are tested in CI (Linux needs `libx11-dev`); Windows is not
+//! validated. Rust 1.93 or newer. The `testing` feature exposes mock
+//! processors and audio assertions for tests.
 //!
 //! # Shipping the child
 //!
 //! Cargo does not build a dependency's binary targets, so add a binary target
 //! named `plugin-renderer` to your application whose `main` makes this one
-//! call, and ship it beside the executable or pass its path to
-//! [`bridge::BridgeRenderer::spawn`]:
+//! call. Ship it beside your executable and locate it with
+//! [`bridge::find_renderer_bin`] (which checks the executable's directory and
+//! its parent), or pass any other path to [`bridge::BridgeRenderer::spawn`]:
 //!
 //! ```no_run
 //! plugin_render_bridge::renderer_child_main();
@@ -31,12 +38,15 @@
 //! # Rendering a note
 //!
 //! ```no_run
-//! use plugin_render_bridge::{RenderSettings, bridge::BridgeRenderer};
+//! use plugin_render_bridge::{
+//!     RenderSettings,
+//!     bridge::{BridgeRenderer, find_renderer_bin},
+//! };
 //! use std::path::Path;
 //!
 //! let settings = RenderSettings::default();
 //! let mut renderer = BridgeRenderer::spawn(
-//!     Path::new("./plugin-renderer"),
+//!     &find_renderer_bin()?,
 //!     Path::new("/path/to/plugin-binary"),
 //!     settings.sample_rate,
 //!     settings.buffer_size,
