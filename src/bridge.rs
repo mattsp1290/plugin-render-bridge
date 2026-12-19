@@ -25,6 +25,7 @@ const READY_TIMEOUT: Duration = Duration::from_secs(5);
 /// Error type for bridge operations.
 #[derive(Debug, thiserror::Error)]
 #[must_use]
+#[non_exhaustive]
 pub enum BridgeError {
     #[error("failed to spawn renderer process: {0}")]
     SpawnFailed(String),

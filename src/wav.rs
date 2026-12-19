@@ -7,6 +7,7 @@ use crate::buffer::AudioBuffer;
 
 /// Error type for WAV operations.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum WavError {
     #[error("IO error: {0}")]
     Io(#[from] std::io::Error),

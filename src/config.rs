@@ -3,6 +3,7 @@ use std::time::Duration;
 
 /// WAV output encoding.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[non_exhaustive]
 pub enum BitDepth {
     Int16,
     #[default]
