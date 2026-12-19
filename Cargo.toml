@@ -5,8 +5,18 @@ edition = "2024"
 rust-version = "1.93"
 license = "MIT"
 repository = "https://github.com/mattsp1290/plugin-render-bridge"
-description = "Offline note rendering with a crash-isolated child-process bridge"
+description = "Offline note rendering for VST3 instruments through a crash-isolated child process"
+documentation = "https://docs.rs/plugin-render-bridge"
+readme = "README.md"
+keywords = ["vst3", "plugin", "render", "audio", "sampling"]
+categories = ["multimedia::audio"]
 include = ["src/**", "tests/**", "examples/**", "benches/**", "assets/**", "docs/**", "Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "THIRD-PARTY-NOTICES.md"]
+
+[package.metadata.docs.rs]
+# The tested platforms; the first is the default docs.rs landing target.
+targets = ["aarch64-apple-darwin", "x86_64-unknown-linux-gnu"]
+# Document the `testing` feature's mock processors and assertions too.
+all-features = true
 
 [features]
 default = []
