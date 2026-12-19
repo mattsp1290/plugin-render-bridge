@@ -51,4 +51,11 @@ fn fixture_render_crash_and_respawn() {
     assert!(renderer.render_to_file(60, 127, &after, &settings).unwrap() > 0);
     common::assert_wav_has_audio(&after);
     assert!(renderer.is_alive());
+    // The plugin's deactivate, terminate and unload run in the child on quit;
+    // a crash or hang there must fail the test.
+    let status = renderer.shutdown(Duration::from_secs(10)).unwrap();
+    assert!(
+        status.success(),
+        "renderer child exited uncleanly: {status:?}"
+    );
 }

@@ -89,3 +89,68 @@ fn stalled_child_drop_is_bounded() {
     drop(bridge);
     assert!(start.elapsed() < Duration::from_secs(2));
 }
+
+/// A fixture child that reports ready, answers commands, and on `quit`
+/// exits with `exit_code` (or ignores it and sleeps when `None`).
+fn quitting_child(dir: &Path, exit_code: Option<i32>) -> std::path::PathBuf {
+    let on_quit = match exit_code {
+        Some(code) => format!("sys.exit({code})"),
+        None => "time.sleep(90)".to_string(),
+    };
+    script(
+        dir,
+        &format!(
+            r#"import sys, time, json
+print('{{"status":"ready","name":"fixture"}}', flush=True)
+for line in sys.stdin:
+    if json.loads(line).get("cmd") == "quit":
+        {on_quit}
+    print('{{"ok":true}}', flush=True)
+"#
+        ),
+    )
+}
+
+#[test]
+fn shutdown_reports_clean_exit() {
+    let dir = tempfile::tempdir().unwrap();
+    let child = quitting_child(dir.path(), Some(0));
+    let mut bridge = BridgeRenderer::spawn(Path::new("python3"), &child, 44100, 512, None).unwrap();
+    bridge.bridge_set_state(&[1, 2, 3]).unwrap();
+    let status = bridge.shutdown(Duration::from_secs(5)).unwrap();
+    assert!(status.success(), "{status:?}");
+}
+
+#[test]
+fn shutdown_with_unbounded_timeout_waits_for_exit() {
+    let dir = tempfile::tempdir().unwrap();
+    let child = quitting_child(dir.path(), Some(0));
+    let bridge = BridgeRenderer::spawn(Path::new("python3"), &child, 44100, 512, None).unwrap();
+    let status = bridge.shutdown(Duration::MAX).unwrap();
+    assert!(status.success(), "{status:?}");
+}
+
+#[test]
+fn shutdown_reports_failed_exit() {
+    let dir = tempfile::tempdir().unwrap();
+    let child = quitting_child(dir.path(), Some(3));
+    let bridge = BridgeRenderer::spawn(Path::new("python3"), &child, 44100, 512, None).unwrap();
+    let status = bridge.shutdown(Duration::from_secs(5)).unwrap();
+    assert_eq!(status.code(), Some(3));
+}
+
+#[test]
+fn shutdown_of_hung_child_times_out_and_kills_it() {
+    let dir = tempfile::tempdir().unwrap();
+    let child = quitting_child(dir.path(), None);
+    let bridge = BridgeRenderer::spawn(Path::new("python3"), &child, 44100, 512, None).unwrap();
+    let pid = bridge.child_id();
+    let start = Instant::now();
+    assert!(matches!(
+        bridge.shutdown(Duration::from_millis(300)),
+        Err(BridgeError::CommandTimeout)
+    ));
+    assert!(start.elapsed() < Duration::from_secs(2));
+    // The child was killed and reaped, so the PID no longer refers to it.
+    assert_ne!(unsafe { libc::kill(pid as i32, 0) }, 0);
+}
