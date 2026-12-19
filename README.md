@@ -66,8 +66,8 @@ renderer.render_to_file(60, 127, Path::new("note.wav"), &settings)?;
 ```
 
 A bundle can be resolved to its native binary through the re-exported
-`plugin_hostkit::Vst3Bundle`. This version uses plugin-hostkit 0.2, so `Vst3Bundle` and the other
-re-exported hostkit types are hostkit 0.2's.
+`plugin_hostkit::Vst3Bundle`. This version uses plugin-hostkit 0.2, so
+`Vst3Bundle` and the other re-exported hostkit types are hostkit 0.2's.
 
 ## Child protocol
 
