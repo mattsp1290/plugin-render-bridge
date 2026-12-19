@@ -19,8 +19,8 @@
 //! [`vst_adapter::VstProcessor`] with [`render::render_note`], or implement
 //! [`render::AudioProcessor`]; native faults there end the process.
 //!
-//! macOS and Linux are tested in CI (Linux needs `libx11-dev`); Windows is not
-//! validated. Rust 1.93 or newer. The `testing` feature exposes mock
+//! The 0.x releases support macOS and Linux, which CI tests (Linux needs
+//! `libx11-dev`); Windows is not supported. Rust 1.93 or newer. The `testing` feature exposes mock
 //! processors and audio assertions for tests.
 //!
 //! # Shipping the child

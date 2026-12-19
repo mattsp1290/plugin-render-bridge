@@ -1,6 +1,7 @@
 # Publication audit — plugin-render-bridge
 
-<img src="../assets/compatible-logo.png" width="120" alt="VST Compatible logo">
+> 2026-12-19: Steinberg's VST Compatible logo has since been removed from the
+> repository, README and package. References to it below are historical.
 
 VST is a registered trademark of Steinberg Media Technologies GmbH.
 This project is not affiliated with or endorsed by Steinberg.

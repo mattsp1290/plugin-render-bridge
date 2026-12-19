@@ -10,7 +10,7 @@ documentation = "https://docs.rs/plugin-render-bridge"
 readme = "README.md"
 keywords = ["vst3", "plugin", "render", "audio", "sampling"]
 categories = ["multimedia::audio"]
-include = ["src/**", "tests/**", "examples/**", "benches/**", "assets/**", "docs/**", "Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "THIRD-PARTY-NOTICES.md"]
+include = ["src/**", "tests/**", "examples/**", "benches/**", "docs/**", "Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "THIRD-PARTY-NOTICES.md"]
 
 [package.metadata.docs.rs]
 # The tested platforms; the first is the default docs.rs landing target.
