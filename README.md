@@ -1,6 +1,6 @@
 # plugin-render-bridge
 
-<img src="assets/compatible-logo.png" width="120" alt="VST Compatible logo"> Offline rendering for VST®3 instruments, with native hosting supplied by [plugin-hostkit](https://github.com/mattsp1290/plugin-hostkit).
+Offline rendering for VST®3 instruments, with native hosting supplied by [plugin-hostkit](https://github.com/mattsp1290/plugin-hostkit).
 
 MIT licensed. VST is a registered trademark of Steinberg Media Technologies GmbH.
 This project is not affiliated with or endorsed by Steinberg.
@@ -111,6 +111,6 @@ VST3_TEST_PLUGIN=/path/to/instrument.vst3 REQUIRE_TEST_PLUGIN=1 \
 ```
 
 The fixture test renders audible audio, kills the child, checks the crash error,
-respawns it and renders audible audio again. CI covers macOS and Linux;
-Windows has not been validated. See [publication audit](docs/publication-audit.md)
+respawns it and renders audible audio again. The 0.x releases support macOS
+and Linux, which CI covers; Windows is not supported. See [publication audit](docs/publication-audit.md)
 and [third-party notices](THIRD-PARTY-NOTICES.md).
