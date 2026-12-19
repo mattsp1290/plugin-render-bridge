@@ -122,6 +122,15 @@ fn shutdown_reports_clean_exit() {
 }
 
 #[test]
+fn shutdown_with_unbounded_timeout_waits_for_exit() {
+    let dir = tempfile::tempdir().unwrap();
+    let child = quitting_child(dir.path(), Some(0));
+    let bridge = BridgeRenderer::spawn(Path::new("python3"), &child, 44100, 512, None).unwrap();
+    let status = bridge.shutdown(Duration::MAX).unwrap();
+    assert!(status.success(), "{status:?}");
+}
+
+#[test]
 fn shutdown_reports_failed_exit() {
     let dir = tempfile::tempdir().unwrap();
     let child = quitting_child(dir.path(), Some(3));

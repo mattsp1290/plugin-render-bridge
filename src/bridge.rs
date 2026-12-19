@@ -270,28 +270,40 @@ impl BridgeRenderer {
     /// Dropping a `BridgeRenderer` also asks the child to quit, but discards how
     /// it ended. Use this when a plugin that crashes or hangs while shutting
     /// down should be noticed: a non-success status means the child did not
-    /// exit cleanly. If the child is still running after `timeout`, it is
-    /// killed and [`BridgeError::CommandTimeout`] is returned.
+    /// exit cleanly, and a child killed by a signal has `code() == None`. If
+    /// the child is still running after `timeout`, it is killed and
+    /// [`BridgeError::CommandTimeout`] is returned; `Duration::MAX` waits
+    /// indefinitely. After an earlier crash or command timeout the child has
+    /// already been reaped, so this returns its recorded status at once.
     pub fn shutdown(mut self, timeout: Duration) -> Result<std::process::ExitStatus, BridgeError> {
         if let Some(transport) = &self.transport {
             transport.quit();
         }
-        let deadline = Instant::now() + timeout;
-        loop {
-            if let Some(status) = self
-                .child
-                .try_wait()
-                .map_err(|e| BridgeError::Ipc(e.to_string()))?
-            {
-                return Ok(status);
+        // `None` means the deadline is beyond `Instant`'s range: wait indefinitely.
+        let deadline = Instant::now().checked_add(timeout);
+        let result = loop {
+            match self.child.try_wait() {
+                Ok(Some(status)) => break Ok(status),
+                Ok(None) => {}
+                Err(e) => break Err(BridgeError::Ipc(e.to_string())),
             }
-            if Instant::now() >= deadline {
+            if deadline.is_some_and(|deadline| Instant::now() >= deadline) {
+                // The child may have exited since the last poll.
+                if let Ok(Some(status)) = self.child.try_wait() {
+                    break Ok(status);
+                }
                 let _ = self.child.kill();
                 let _ = self.child.wait();
-                return Err(BridgeError::CommandTimeout);
+                break Err(BridgeError::CommandTimeout);
             }
             std::thread::sleep(Duration::from_millis(10));
+        };
+        // The child is gone (or Drop will kill it); don't let Drop write another
+        // quit into a closed pipe.
+        if result.is_ok() || matches!(result, Err(BridgeError::CommandTimeout)) {
+            self.transport.take();
         }
+        result
     }
 
     /// Process identifier, for external supervision of the disposable child.
