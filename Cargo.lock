@@ -421,8 +421,8 @@ dependencies = [
 
 [[package]]
 name = "plugin-hostkit"
-version = "0.1.0"
-source = "git+https://github.com/mattsp1290/plugin-hostkit?tag=v0.1.0#27e5808a04eced5e49cb1acdaa3ef1a29a8daf32"
+version = "0.2.0"
+source = "git+https://github.com/mattsp1290/plugin-hostkit?rev=dc5018f097f19e657b8338236b62d1821cb69337#dc5018f097f19e657b8338236b62d1821cb69337"
 dependencies = [
  "dirs-next",
  "libc",
@@ -434,7 +434,7 @@ dependencies = [
 
 [[package]]
 name = "plugin-render-bridge"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64",
  "criterion",

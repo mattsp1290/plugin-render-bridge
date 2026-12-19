@@ -21,6 +21,22 @@ The host remains alive when a native plugin crashes. It observes
 and can render again. In-process rendering remains available for processors
 implementing `AudioProcessor`; native failures there terminate the application.
 
+## Install
+
+```sh
+cargo add plugin-render-bridge
+```
+
+That works once 0.2.0 is on crates.io; plugin-hostkit 0.2.0 has to be published
+first. Until then, depend on Git:
+
+```toml
+plugin-render-bridge = { git = "https://github.com/mattsp1290/plugin-render-bridge" }
+```
+
+See [the changelog](https://github.com/mattsp1290/plugin-render-bridge/blob/main/CHANGELOG.md)
+for changes since the `v0.1.0` Git tag.
+
 ## Ship the child
 
 Cargo does not install binary targets belonging to a library dependency. Add a
@@ -50,7 +66,8 @@ renderer.render_to_file(60, 127, Path::new("note.wav"), &settings)?;
 ```
 
 A bundle can be resolved to its native binary through the re-exported
-`plugin_hostkit::Vst3Bundle`. The hostkit dependency is pinned to `v0.1.0`.
+`plugin_hostkit::Vst3Bundle`. This version uses plugin-hostkit 0.2, so `Vst3Bundle` and the other
+re-exported hostkit types are hostkit 0.2's.
 
 ## Child protocol
 

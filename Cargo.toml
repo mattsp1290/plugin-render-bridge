@@ -1,6 +1,6 @@
 [package]
 name = "plugin-render-bridge"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.93"
 license = "MIT"
@@ -10,7 +10,7 @@ documentation = "https://docs.rs/plugin-render-bridge"
 readme = "README.md"
 keywords = ["vst3", "plugin", "render", "audio", "sampling"]
 categories = ["multimedia::audio"]
-include = ["src/**", "tests/**", "examples/**", "benches/**", "docs/**", "Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "THIRD-PARTY-NOTICES.md"]
+include = ["src/**", "tests/**", "examples/**", "benches/**", "docs/**", "Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "THIRD-PARTY-NOTICES.md", "CHANGELOG.md"]
 
 [package.metadata.docs.rs]
 # The tested platforms; the first is the default docs.rs landing target.
@@ -23,7 +23,7 @@ default = []
 testing = []
 
 [dependencies]
-plugin-hostkit = { git = "https://github.com/mattsp1290/plugin-hostkit", tag = "v0.1.0" }
+plugin-hostkit = { version = "0.2", git = "https://github.com/mattsp1290/plugin-hostkit", rev = "dc5018f097f19e657b8338236b62d1821cb69337" }
 hound = "3.5"
 thiserror = "2"
 tracing = "0.1"
