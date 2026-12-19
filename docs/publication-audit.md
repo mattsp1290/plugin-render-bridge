@@ -1,5 +1,10 @@
 # Publication audit — plugin-render-bridge
 
+> 2026-12-19: version 0.2.0 is being prepared for crates.io and depends on
+> plugin-hostkit 0.2 (`version = "0.2"` with a Git `rev` for local builds;
+> `cargo publish` strips the Git source and uses the version). The Git-only release scope and the `v0.1.0`
+> hostkit pin below are historical.
+
 > 2026-12-19: Steinberg's VST Compatible logo has since been removed from the
 > repository, README and package. References to it below are historical.
 

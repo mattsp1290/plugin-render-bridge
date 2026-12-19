@@ -3,8 +3,8 @@
 VST is a registered trademark of Steinberg Media Technologies GmbH.
 This project is not affiliated with or endorsed by Steinberg.
 
-Native format bindings and hosting are supplied by plugin-hostkit v0.1.0. See
-[its notices at the release tag](https://github.com/mattsp1290/plugin-hostkit/blob/v0.1.0/THIRD-PARTY-NOTICES.md)
+Native format bindings and hosting are supplied by plugin-hostkit 0.2.0. See
+[its notices at that revision](https://github.com/mattsp1290/plugin-hostkit/blob/dc5018f097f19e657b8338236b62d1821cb69337/THIRD-PARTY-NOTICES.md)
 for the Steinberg MIT SDK notice and license text. This repository does not
 vendor the SDK, hosting source, plugin binaries or presets.
 
