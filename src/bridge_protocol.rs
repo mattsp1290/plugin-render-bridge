@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 /// Command sent from the host process to the `plugin-renderer` child.
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(tag = "cmd")]
+#[non_exhaustive]
 pub enum Command {
     /// Apply preset state to the plugin.
     #[serde(rename = "set_state")]

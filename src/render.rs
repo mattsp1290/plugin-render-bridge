@@ -7,6 +7,7 @@ use crate::midi::{MidiEvent, NoteSequence};
 
 /// Error type for rendering operations.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum RenderError {
     #[error("render timed out after {0:?}")]
     Timeout(Duration),

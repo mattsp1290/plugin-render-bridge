@@ -8,6 +8,7 @@ pub struct MidiEvent {
 
 /// Types of MIDI events.
 #[derive(Debug, Clone, Copy, PartialEq)]
+#[non_exhaustive]
 pub enum MidiEventKind {
     NoteOn {
         note: u8,
