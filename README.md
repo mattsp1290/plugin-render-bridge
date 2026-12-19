@@ -62,6 +62,10 @@ requested note duration and tail budget to that deadline. The same deadline
 covers pipe writing and response receipt. A timeout kills and reaps the child,
 invalidates its transport and returns `BridgeError::CommandTimeout`; call
 `respawn()` before retrying. Shutdown never blocks the caller on a pipe write.
+Dropping a `BridgeRenderer` asks the child to quit and discards its exit
+status; `shutdown(timeout)` does the same but returns the child's
+`ExitStatus`, so a plugin that crashes or hangs during teardown can be
+detected (a hang past the timeout is killed and returns `CommandTimeout`).
 
 Each command and response occupies one JSON line:
 

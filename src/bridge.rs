@@ -265,6 +265,35 @@ impl BridgeRenderer {
         Ok(())
     }
 
+    /// Ask the child to quit and wait for it to exit, returning its exit status.
+    ///
+    /// Dropping a `BridgeRenderer` also asks the child to quit, but discards how
+    /// it ended. Use this when a plugin that crashes or hangs while shutting
+    /// down should be noticed: a non-success status means the child did not
+    /// exit cleanly. If the child is still running after `timeout`, it is
+    /// killed and [`BridgeError::CommandTimeout`] is returned.
+    pub fn shutdown(mut self, timeout: Duration) -> Result<std::process::ExitStatus, BridgeError> {
+        if let Some(transport) = &self.transport {
+            transport.quit();
+        }
+        let deadline = Instant::now() + timeout;
+        loop {
+            if let Some(status) = self
+                .child
+                .try_wait()
+                .map_err(|e| BridgeError::Ipc(e.to_string()))?
+            {
+                return Ok(status);
+            }
+            if Instant::now() >= deadline {
+                let _ = self.child.kill();
+                let _ = self.child.wait();
+                return Err(BridgeError::CommandTimeout);
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+
     /// Process identifier, for external supervision of the disposable child.
     pub fn child_id(&self) -> u32 {
         self.child.id()
