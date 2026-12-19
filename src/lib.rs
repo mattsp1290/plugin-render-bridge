@@ -1,4 +1,54 @@
-//! Audio buffer management, MIDI generation, and WAV writing.
+//! Offline note rendering for VST3 instruments, with a crash-isolated child
+//! process. Native hosting comes from [`plugin_hostkit`] (re-exported).
+//!
+//! ```text
+//! Host application
+//!   BridgeRenderer ── JSON lines over stdin/stdout ── plugin-renderer child
+//!        │                                             │
+//!        └── reads rendered WAV                 plugin-hostkit / instrument
+//!                                                    └── writes WAV
+//! ```
+//!
+//! [`bridge::BridgeRenderer`] spawns the child, renders notes to WAV files and
+//! survives plugin crashes: a crash surfaces as
+//! [`bridge::BridgeError::ProcessCrashed`], after which
+//! [`respawn`](bridge::BridgeRenderer::respawn) starts a fresh child. Use
+//! [`shutdown`](bridge::BridgeRenderer::shutdown) to learn whether the plugin
+//! closed cleanly. For trusted, in-process rendering, implement
+//! [`render::AudioProcessor`] instead; native faults there end the process.
+//!
+//! # Shipping the child
+//!
+//! Cargo does not build a dependency's binary targets, so add a binary named
+//! `plugin-renderer` to your application and ship it beside the executable,
+//! or pass its path to [`bridge::BridgeRenderer::spawn`]:
+//!
+//! ```no_run
+//! fn main() {
+//!     plugin_render_bridge::renderer_child_main();
+//! }
+//! ```
+//!
+//! # Rendering a note
+//!
+//! ```no_run
+//! use plugin_render_bridge::{RenderSettings, bridge::BridgeRenderer};
+//! use std::path::Path;
+//!
+//! let settings = RenderSettings::default();
+//! let mut renderer = BridgeRenderer::spawn(
+//!     Path::new("./plugin-renderer"),
+//!     Path::new("/path/to/plugin-binary"),
+//!     settings.sample_rate,
+//!     settings.buffer_size,
+//!     settings.tempo_bpm,
+//! )?;
+//! renderer.render_to_file(60, 127, Path::new("note.wav"), &settings)?;
+//! # Ok::<(), plugin_render_bridge::bridge::BridgeError>(())
+//! ```
+//!
+//! The child protocol, deadlines and platform notes are described in the
+//! [README](https://github.com/mattsp1290/plugin-render-bridge#readme).
 
 use std::path::PathBuf;
 
