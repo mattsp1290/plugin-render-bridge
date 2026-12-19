@@ -19,14 +19,13 @@
 //!
 //! # Shipping the child
 //!
-//! Cargo does not build a dependency's binary targets, so add a binary named
-//! `plugin-renderer` to your application and ship it beside the executable,
-//! or pass its path to [`bridge::BridgeRenderer::spawn`]:
+//! Cargo does not build a dependency's binary targets, so add a binary target
+//! named `plugin-renderer` to your application whose `main` makes this one
+//! call, and ship it beside the executable or pass its path to
+//! [`bridge::BridgeRenderer::spawn`]:
 //!
 //! ```no_run
-//! fn main() {
-//!     plugin_render_bridge::renderer_child_main();
-//! }
+//! plugin_render_bridge::renderer_child_main();
 //! ```
 //!
 //! # Rendering a note
