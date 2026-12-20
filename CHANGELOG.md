@@ -1,15 +1,16 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-20)
 
-First release intended for crates.io. Version 0.1.0 exists only as the `v0.1.0`
-Git tag.
+Released as a pinned commit on `main` (no Git tag or crates.io release); the
+commit is recorded here once this release lands.
 
 ### Breaking
 
-- Depends on plugin-hostkit 0.2 instead of the `v0.1.0` Git tag. The crate
-  re-exports `plugin_hostkit`, so hostkit 0.2's changes (non-exhaustive enums,
-  `terminate` behaviour on macOS) reach users of this crate too.
+- Depends on plugin-hostkit 0.2 (its 0.2.0 commit `2373022`) instead of the
+  `v0.1.0` Git tag. The crate re-exports `plugin_hostkit`, so hostkit 0.2's
+  changes (non-exhaustive enums, `terminate` behaviour on macOS) reach users
+  of this crate too.
 - Public enums (`BridgeError`, `Command`, `BitDepth`, `MidiEventKind`,
   `RenderError`, `WavError`) are `#[non_exhaustive]`: matches outside the crate
   need a `_` arm (#7).

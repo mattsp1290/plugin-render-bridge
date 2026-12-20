@@ -23,15 +23,11 @@ implementing `AudioProcessor`; native failures there terminate the application.
 
 ## Install
 
-```sh
-cargo add plugin-render-bridge
-```
-
-That works once 0.2.0 is on crates.io; plugin-hostkit 0.2.0 has to be published
-first. Until then, depend on Git:
+Releases are pinned commits, with no Git tag or crates.io release. Pin the
+release commit named in [the changelog](https://github.com/mattsp1290/plugin-render-bridge/blob/main/CHANGELOG.md):
 
 ```toml
-plugin-render-bridge = { git = "https://github.com/mattsp1290/plugin-render-bridge" }
+plugin-render-bridge = { git = "https://github.com/mattsp1290/plugin-render-bridge", rev = "<commit>" }
 ```
 
 See [the changelog](https://github.com/mattsp1290/plugin-render-bridge/blob/main/CHANGELOG.md)
