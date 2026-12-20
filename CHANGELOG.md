@@ -2,8 +2,8 @@
 
 ## 0.2.0 (2026-12-20)
 
-Released as a pinned commit on `main` (no Git tag or crates.io release); the
-commit is recorded here once this release lands.
+Released as commit `f5e9109` on `main`. There is no Git tag or crates.io
+release; pin the commit with `rev` (see the README).
 
 ### Breaking
 
