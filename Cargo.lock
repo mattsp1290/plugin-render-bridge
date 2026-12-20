@@ -422,7 +422,7 @@ dependencies = [
 [[package]]
 name = "plugin-hostkit"
 version = "0.2.0"
-source = "git+https://github.com/mattsp1290/plugin-hostkit?rev=dc5018f097f19e657b8338236b62d1821cb69337#dc5018f097f19e657b8338236b62d1821cb69337"
+source = "git+https://github.com/mattsp1290/plugin-hostkit?rev=2373022791629214c2a062cf551cebc46d65421b#2373022791629214c2a062cf551cebc46d65421b"
 dependencies = [
  "dirs-next",
  "libc",
