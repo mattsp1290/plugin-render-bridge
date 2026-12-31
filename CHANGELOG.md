@@ -2,12 +2,16 @@
 
 ## 0.2.1 (2026-12-31)
 
+Released as commit `b54c246` on `main`. There is no Git tag or crates.io
+release; pin the commit with `rev` (see the README).
+
 ### Changed
 
-- Depends on plugin-hostkit 0.2.1, whose `PresetManager::load_preset_file` reads
-  the component and controller state from a `.vstpreset` file's chunk list.
-  Before, the controller state, metadata and chunk list were passed to the
-  plug-in as part of its component state. The bridge's own code is unchanged.
+- Depends on plugin-hostkit 0.2.1 (its commit `7751034`), whose
+  `PresetManager::load_preset_file` reads the component and controller state from
+  a `.vstpreset` file's chunk list. Before, the controller state, metadata and
+  chunk list were returned as part of the component state. A damaged VST3 preset
+  file is now an error. The bridge's own code is unchanged.
 
 ## 0.2.0 (2026-12-20)
 
