@@ -1,6 +1,6 @@
 [package]
 name = "plugin-render-bridge"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.93"
 license = "MIT"
@@ -22,7 +22,7 @@ default = []
 testing = []
 
 [dependencies]
-plugin-hostkit = { version = "0.2", git = "https://github.com/mattsp1290/plugin-hostkit", rev = "2373022791629214c2a062cf551cebc46d65421b" }
+plugin-hostkit = { version = "0.2.1", git = "https://github.com/mattsp1290/plugin-hostkit", rev = "7751034f42aa8b71310a91199f5a3c795b34d2b5" }
 hound = "3.5"
 thiserror = "2"
 tracing = "0.1"
