@@ -23,11 +23,11 @@ implementing `AudioProcessor`; native failures there terminate the application.
 
 ## Install
 
-Releases are pinned commits, with no Git tag or crates.io release. 0.2.0 is
-commit `f5e9109` on `main`:
+Releases are pinned commits, with no Git tag or crates.io release. 0.2.1 is
+commit `b54c246` on `main`:
 
 ```toml
-plugin-render-bridge = { git = "https://github.com/mattsp1290/plugin-render-bridge", rev = "f5e9109ea957820cda7f6f317ac71429b8e61a6c" }
+plugin-render-bridge = { git = "https://github.com/mattsp1290/plugin-render-bridge", rev = "b54c246d0a42e31542cc0db95a40e6b3fffc12e1" }
 ```
 
 See [the changelog](https://github.com/mattsp1290/plugin-render-bridge/blob/main/CHANGELOG.md)
